@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceia de Natal para Impressionar a Família</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vermelho:#B3141F;
+    --vermelho-esc:#7A0B13;
+    --verde:#0F5132;
+    --verde-esc:#08331F;
+    --dourado:#E0B04A;
+    --dourado-claro:#F6DE9A;
+    --creme:#FFF8EC;
+    --texto:#2B1A12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--texto);background:var(--creme);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+  .script{font-family:'Great Vibes',cursive;font-weight:400}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{position:relative}
+
+  /* ---------- Pisca-pisca ---------- */
+  .luzes{position:absolute;top:0;left:0;right:0;height:46px;z-index:5;pointer-events:none}
+  .luzes svg{width:100%;height:46px}
+  .lamp{animation:pisca 1.6s infinite ease-in-out}
+  .lamp:nth-child(3n){animation-delay:.5s}
+  .lamp:nth-child(3n+1){animation-delay:1s}
+  @keyframes pisca{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.35;filter:none}}
+
+  /* ---------- Faixa de urgência ---------- */
+  .faixa{background:var(--verde-esc);color:var(--dourado-claro);text-align:center;font-weight:700;font-size:14px;padding:9px 12px;letter-spacing:.3px}
+  .faixa b{color:#fff}
+
+  /* ---------- HERO ---------- */
+  .hero{background:
+      radial-gradient(circle at 20% 20%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/38px 38px,
+      radial-gradient(ellipse at top,#C81E2A 0%,var(--vermelho) 45%,var(--vermelho-esc) 100%);
+    color:#fff;padding:90px 0 110px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(246,222,154,.5);color:var(--dourado-claro);padding:6px 14px;border-radius:30px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+  .hero h1{font-size:clamp(36px,5.2vw,62px);margin:18px 0 10px;font-weight:800}
+  .hero h1 .script{display:block;color:var(--dourado-claro);font-size:1.15em;line-height:1;margin-bottom:4px}
+  .hero p.sub{font-size:19px;opacity:.95;max-width:520px}
+  .hero ul.chk{list-style:none;margin:22px 0 26px;display:grid;gap:8px}
+  .hero ul.chk li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+  .hero ul.chk li:before{content:"★";color:var(--dourado);flex:0 0 auto}
+
+  .preco-box{background:#fff;color:var(--texto);border-radius:22px;padding:22px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;max-width:520px;border:3px solid var(--dourado)}
+  .preco-box .de{text-decoration:line-through;color:#8a7a70;font-weight:700}
+  .preco-box .por{font-family:'Playfair Display',serif;font-size:52px;font-weight:800;color:var(--vermelho);line-height:1}
+  .preco-box .por small{font-size:22px}
+  .preco-box .info{font-size:13px;color:#6a5a50}
+  .btn{display:inline-block;text-decoration:none;text-align:center;background:linear-gradient(180deg,#1E8A4F,#0F5132);color:#fff;font-weight:800;font-size:18px;padding:17px 30px;border-radius:14px;box-shadow:0 8px 0 #08331F,0 14px 30px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s;text-transform:uppercase;letter-spacing:.4px}
+  .btn:hover{transform:translateY(2px);box-shadow:0 6px 0 #08331F,0 10px 24px rgba(0,0,0,.3)}
+  .btn.full{width:100%}
+  .seguro{font-size:13px;margin-top:12px;opacity:.9}
+
+  /* Pilha de livros do hero */
+  .pilha{position:relative;height:500px}
+  .pilha .livro{position:absolute;width:220px}
+  .pilha .l1{left:50%;top:40px;transform:translateX(-50%) rotate(-2deg);z-index:4;width:290px}
+  .pilha .l2{left:2%;top:110px;transform:rotate(-12deg);z-index:2}
+  .pilha .l3{right:2%;top:110px;transform:rotate(11deg);z-index:2}
+  .pilha .l4{left:50%;top:150px;transform:translateX(-50%) rotate(4deg);z-index:1;opacity:.85}
+  .pilha .laco{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:6;width:150px}
+  .brilho{position:absolute;inset:-40px;background:radial-gradient(circle,rgba(246,222,154,.45),transparent 60%);z-index:0}
+
+  /* ---------- Livro / capa (placeholder) ---------- */
+  .livro{border-radius:6px 14px 14px 6px;box-shadow:10px 14px 30px rgba(0,0,0,.4),inset 8px 0 0 rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;color:#fff;position:relative}
+  .livro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .livro.capa{padding:0;aspect-ratio:700/990;height:auto !important;background:#08331F}
+  .livro .tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:20px;margin-bottom:12px}
+  .livro h4{font-family:'Playfair Display',serif;font-size:24px;line-height:1.15}
+  .livro .ph{margin-top:14px;font-size:11px;opacity:.75;border:1px dashed rgba(255,255,255,.6);padding:4px 8px;border-radius:6px}
+  .c-verm{background:linear-gradient(160deg,#C81E2A,#7A0B13)}
+  .c-verde{background:linear-gradient(160deg,#1E7A4A,#08331F)}
+  .c-dour{background:linear-gradient(160deg,#E7BE5E,#A97A1C);color:#3a250a}
+  .c-dour .ph{border-color:rgba(58,37,10,.5)}
+  .c-vinho{background:linear-gradient(160deg,#8E1C3A,#4A0A1C)}
+
+  /* ---------- Divisor ondulado ---------- */
+  .onda{position:absolute;left:0;right:0;bottom:-1px;line-height:0}
+  .onda svg{width:100%;height:70px}
+
+  /* ---------- Títulos de seção ---------- */
+  .titulo{text-align:center;margin-bottom:44px}
+  .titulo .script{font-size:40px;color:var(--vermelho);display:block;line-height:1}
+  .titulo h2{font-size:clamp(30px,4vw,44px);color:var(--verde-esc)}
+  .titulo p{max-width:640px;margin:12px auto 0;color:#5d4b40;font-size:17px}
+  .enfeite{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0 0}
+  .enfeite:before,.enfeite:after{content:"";height:2px;width:70px;background:linear-gradient(90deg,transparent,var(--dourado),transparent)}
+
+  /* ---------- Apresentação ---------- */
+  .apresenta{padding:90px 0 80px}
+  .apresenta .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .apresenta .texto p{font-size:18px;margin-bottom:14px}
+  .apresenta .texto p strong{color:var(--vermelho)}
+  .beneficios{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ben{background:#fff;border-radius:18px;padding:20px;border:1px solid #f0e2c8;box-shadow:0 6px 18px rgba(122,11,19,.06)}
+  .ben .ic{font-size:30px}
+  .ben h3{font-size:19px;margin:6px 0 4px;color:var(--verde-esc)}
+  .ben p{font-size:15px;color:#5d4b40}
+
+  /* ---------- O que você recebe ---------- */
+  .recebe{background:
+      radial-gradient(circle at 10% 10%,rgba(255,255,255,.06) 0 2px,transparent 3px) 0 0/34px 34px,
+      linear-gradient(180deg,var(--verde) 0%,var(--verde-esc) 100%);
+    color:#fff;padding:110px 0 120px}
+  .recebe .titulo h2{color:#fff}
+  .recebe .titulo .script{color:var(--dourado-claro)}
+  .recebe .titulo p{color:#d7e7dc}
+  .kit{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .item-kit{text-align:center}
+  .item-kit .livro{margin-bottom:18px;transition:transform .25s}
+  .item-kit:hover .livro{transform:translateY(-8px) rotate(-1deg)}
+  .item-kit .rot{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:6px}
+  .rot.principal{background:var(--dourado);color:#3a250a}
+  .rot.bonus{background:var(--vermelho);color:#fff}
+  .item-kit h3{font-size:20px}
+  .item-kit .valor{font-size:14px;color:#cfe3d6}
+  .item-kit .valor s{opacity:.8}
+  .item-kit .valor b{color:var(--dourado-claro)}
+
+  /* ---------- Especificação ---------- */
+  .espec{padding:100px 0}
+  .bloco{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start;background:#fff;border-radius:26px;padding:34px;margin-bottom:28px;border:1px solid #f0e2c8;box-shadow:0 10px 30px rgba(122,11,19,.07);position:relative;overflow:hidden}
+  .bloco:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--vermelho) 0 18px,#fff 18px 36px)}
+  .bloco .livro{height:320px}
+  .bloco h3{font-size:30px;color:var(--verde-esc);margin-bottom:6px}
+  .bloco .sub{color:var(--vermelho);font-weight:800;margin-bottom:16px;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+  .lista{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;list-style:none}
+  .lista li{display:flex;gap:10px;align-items:flex-start}
+  .lista li:before{content:"";flex:0 0 18px;height:18px;margin-top:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b6b,var(--vermelho) 60%,var(--vermelho-esc));box-shadow:0 0 0 2px #f6de9a inset}
+  .cap{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .cap span{background:#FFF1D6;border:1px solid #f0d9a6;color:#6b4a12;font-size:13px;font-weight:700;padding:5px 12px;border-radius:20px}
+
+  /* ---------- Order bumps (prévia) ---------- */
+  .extras{padding:0 0 100px}
+  .extras .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .extra{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#fff,#FFF4DE);border:2px dashed var(--dourado);border-radius:22px;padding:22px}
+  .extra .livro{flex:0 0 120px}
+  .extra .livro h4{font-size:15px}
+  .extra h3{color:var(--verde-esc);font-size:21px}
+  .extra .p{color:var(--vermelho);font-weight:800;font-size:20px;margin-top:6px}
+  .extra small{color:#7a6a60}
+
+  /* ---------- Chef ---------- */
+  .chef{background:linear-gradient(180deg,#FFF8EC,#FFF1D6);padding:60px 0 100px}
+  .chef .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;margin-top:44px}
+  .foto-chef{position:relative;max-width:980px;margin:0 auto}
+  .moldura{position:relative;aspect-ratio:1375/765;border-radius:30px;border:10px solid #fff;box-shadow:0 0 0 4px var(--dourado),0 24px 50px rgba(0,0,0,.18);overflow:hidden;background:#f3e3c3}
+  .moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .moldura-laco{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:140px;height:90px;z-index:3}
+  .chef p{font-size:18px;margin:0 0 14px}
+  .chef p strong{color:var(--vermelho)}
+  .assinatura{font-family:'Great Vibes',cursive;font-size:46px;color:var(--vermelho-esc);line-height:1;margin-top:6px}
+  .credenciais{display:grid;gap:14px}
+  .credenciais div{background:#fff;border:1px solid #f0d9a6;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 6px 18px rgba(122,11,19,.06)}
+  .credenciais b{font-family:'Playfair Display',serif;font-size:34px;color:var(--vermelho);min-width:96px;line-height:1}
+  .credenciais span{font-size:15px;color:#6b5a50;font-weight:700}
+
+  /* ---------- Depoimentos ---------- */
+  .depo{padding:100px 0;background:
+      radial-gradient(circle at 15% 15%,rgba(255,255,255,.07) 0 2px,transparent 3px) 0 0/36px 36px,
+      linear-gradient(180deg,var(--vermelho),var(--vermelho-esc));color:#fff}
+  .depo .titulo h2{color:#fff}.depo .titulo .script{color:var(--dourado-claro)}.depo .titulo p{color:#ffdede}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px}
+  .card-d{background:#fff;color:var(--texto);border-radius:22px;padding:26px 24px 22px;position:relative;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+  .card-d:before{content:"“";position:absolute;top:-24px;left:20px;font-family:'Playfair Display',serif;font-size:90px;color:var(--dourado);line-height:1}
+  .estrelas{color:#E0A100;letter-spacing:2px;font-size:18px}
+  .card-d{display:flex;flex-direction:column}.card-d p{margin:10px 0 18px;font-size:16px;color:#4a3a30;font-style:italic;flex:1}
+  .autor{display:flex;align-items:center;gap:12px;border-top:1px dashed #ead7b5;padding-top:14px}
+  .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px;background:linear-gradient(135deg,var(--verde),var(--verde-esc));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;border:3px solid var(--dourado)}
+  .autor b{display:block;font-size:17px}.autor span{font-size:12px;color:var(--verde);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+  
+  /* ---------- Oferta final ---------- */
+  .oferta{padding:110px 0 90px}
+  .caixa-oferta{max-width:720px;margin:0 auto;background:#fff;border-radius:30px;padding:46px 40px 40px;text-align:center;border:4px solid var(--dourado);box-shadow:0 30px 70px rgba(122,11,19,.18);position:relative}
+  .caixa-oferta .laco-topo{position:absolute;top:-58px;left:50%;transform:translateX(-50%);width:170px}
+  .caixa-oferta h2{font-size:clamp(28px,3.6vw,40px);color:var(--verde-esc)}
+  .resumo{list-style:none;text-align:left;margin:26px auto;max-width:480px;display:grid;gap:10px}
+  .resumo li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed #ead7b5;padding-bottom:8px}
+  .resumo li span:last-child{color:#8a7a70;text-decoration:line-through;white-space:nowrap}
+  .total{font-size:18px;color:#6b5a50}
+  .total s{color:#a08f84}
+  .preco-final{font-family:'Playfair Display',serif;font-size:72px;font-weight:800;color:var(--vermelho);line-height:1;margin:6px 0}
+  .preco-final small{font-size:28px}
+  .pagto{font-size:14px;color:#6b5a50;margin:6px 0 22px}
+
+  /* Contagem regressiva */
+  .contagem{display:flex;justify-content:center;gap:12px;margin:22px 0 8px}
+  .contagem div{background:var(--verde-esc);color:#fff;border-radius:14px;padding:10px 14px;min-width:76px;border-bottom:4px solid var(--dourado)}
+  .contagem b{display:block;font-family:'Playfair Display',serif;font-size:30px;line-height:1}
+  .contagem span{font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:.85}
+
+  /* ---------- Garantia ---------- */
+  .garantia{display:flex;gap:28px;align-items:center;max-width:820px;margin:60px auto 0;background:#fff;border-radius:24px;padding:28px 30px;border:1px solid #f0e2c8}
+  .garantia .selo-g{flex:0 0 120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--dourado-claro),var(--dourado));display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;color:#5a3a08;border:5px dashed #fff;box-shadow:0 0 0 4px var(--dourado);font-size:14px;line-height:1.1}
+  .garantia .selo-g b{display:block;font-size:34px;font-family:'Playfair Display',serif}
+  .garantia h3{color:var(--verde-esc);font-size:24px}
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:20px 0 100px}
+  .faq details{max-width:820px;margin:0 auto 12px;background:#fff;border-radius:16px;border:1px solid #f0e2c8;padding:18px 22px}
+  .faq summary{cursor:pointer;font-weight:800;color:var(--verde-esc);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary:after{content:"🔔";transition:transform .2s}
+  .faq details[open] summary:after{transform:rotate(25deg)}
+  .faq details p{margin-top:10px;color:#5d4b40}
+
+  /* ---------- Rodapé ---------- */
+  footer{background:var(--verde-esc);color:#cfe3d6;text-align:center;padding:70px 0 40px;position:relative;overflow:hidden}
+  footer .script{font-size:52px;color:var(--dourado-claro);line-height:1}
+  footer p{font-size:14px;opacity:.8;margin-top:14px}
+  .ramo{position:absolute;bottom:0;width:260px;opacity:.9}
+  .ramo.esq{left:-20px}.ramo.dir{right:-20px;transform:scaleX(-1)}
+
+
+  /* Sinos decorativos */
+  .sino{position:absolute;width:64px;transform-origin:50% 0;animation:balanca 3s ease-in-out infinite}
+  @keyframes balanca{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+
+  /* Neve suave (Natal brasileiro: só um brilho, sem exagero) */
+  .estrelinhas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .estrelinhas i{position:absolute;color:var(--dourado-claro);font-style:normal;animation:cintila 2.4s infinite}
+  @keyframes cintila{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:900px){
+    .hero{padding:80px 0 90px}
+    .hero .wrap,.apresenta .grid,.chef .grid{grid-template-columns:1fr}
+    .moldura{border-width:6px;border-radius:20px}
+    .pilha{height:400px;order:-1}
+    .pilha .livro{width:150px}
+    .pilha .l1{width:220px}
+    .kit{grid-template-columns:repeat(2,1fr)}
+    .bloco{grid-template-columns:1fr;padding:26px}
+    .bloco .livro{max-width:220px;margin:0 auto;width:100%}
+    .lista{grid-template-columns:1fr}
+    .extras .grid,.cards{grid-template-columns:1fr}
+    .beneficios{grid-template-columns:1fr}
+    .garantia{flex-direction:column;text-align:center}
+    .sino{display:none}
+  }
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1108662568856368');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="pay.cakto.com.br"]');if(a){fbq('track','InitiateCheckout',{value:19.90,currency:'BRL'});}});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1108662568856368&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<!-- ===== SVGs reutilizáveis ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="laco" viewBox="0 0 200 120">
+      <path d="M100 55 C70 10, 15 5, 18 45 C20 80, 70 75, 100 58Z" fill="#C81E2A" stroke="#7A0B13" stroke-width="3"/>
+      <path d="M100 55 C130 10, 185 5, 182 45 C180 80, 130 75, 100 58Z" fill="#C81E2A" stroke="#7A0B13" stroke-width="3"/>
+      <path d="M40 40 C55 30, 75 40, 92 52" fill="none" stroke="#ff6b6b" stroke-width="4" opacity=".6"/>
+      <path d="M160 40 C145 30, 125 40, 108 52" fill="none" stroke="#ff6b6b" stroke-width="4" opacity=".6"/>
+      <path d="M92 60 L70 118 L84 110 L92 118 L98 64Z" fill="#B3141F" stroke="#7A0B13" stroke-width="3"/>
+      <path d="M108 60 L130 118 L116 110 L108 118 L102 64Z" fill="#B3141F" stroke="#7A0B13" stroke-width="3"/>
+      <ellipse cx="100" cy="57" rx="16" ry="14" fill="#E0B04A" stroke="#A97A1C" stroke-width="3"/>
+    </symbol>
+    <symbol id="sino" viewBox="0 0 100 120">
+      <path d="M50 4 v12" stroke="#A97A1C" stroke-width="4"/>
+      <path d="M50 16 C25 16, 22 45, 20 70 C18 88, 8 92, 8 98 H92 C92 92, 82 88, 80 70 C78 45, 75 16, 50 16Z" fill="#E0B04A" stroke="#A97A1C" stroke-width="3"/>
+      <path d="M32 40 C33 30, 40 24, 48 23" fill="none" stroke="#F6DE9A" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="50" cy="106" r="9" fill="#A97A1C"/>
+      <path d="M22 0 C35 10, 65 10, 78 0" fill="none" stroke="#B3141F" stroke-width="6"/>
+    </symbol>
+    <symbol id="ramo" viewBox="0 0 260 120">
+      <g fill="#1E7A4A">
+        <path d="M10 110 C60 70, 120 60, 250 40" stroke="#5a3a1a" stroke-width="5" fill="none"/>
+        <path d="M60 85 l-30 -20 l35 5z"/><path d="M60 85 l-10 -35 l20 28z"/>
+        <path d="M110 70 l-28 -26 l36 12z"/><path d="M110 70 l0 -36 l14 32z"/>
+        <path d="M160 58 l-24 -28 l34 16z"/><path d="M160 58 l6 -34 l10 32z"/>
+        <path d="M210 48 l-20 -26 l30 14z"/><path d="M210 48 l10 -30 l6 30z"/>
+        <path d="M60 85 l20 28 l-30 -14z" fill="#0F5132"/><path d="M110 70 l26 22 l-34 -8z" fill="#0F5132"/>
+        <path d="M160 58 l24 20 l-32 -6z" fill="#0F5132"/>
+      </g>
+      <circle cx="88" cy="88" r="9" fill="#C81E2A"/><circle cx="100" cy="94" r="8" fill="#B3141F"/>
+      <circle cx="188" cy="64" r="8" fill="#C81E2A"/><circle cx="198" cy="70" r="7" fill="#B3141F"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="faixa">🎄 Oferta de Natal por tempo limitado: <b>de R$ 189,90 por R$ 19,90</b>, acesso imediato no seu e-mail</div>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="topo">
+  <div class="luzes">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+      <path d="M0 6 Q 60 34 120 6 T 240 6 T 360 6 T 480 6 T 600 6 T 720 6 T 840 6 T 960 6 T 1080 6 T 1200 6" stroke="#0b2a18" stroke-width="2.5" fill="none"/>
+      <g>
+        <ellipse class="lamp" cx="60" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+        <ellipse class="lamp" cx="180" cy="22" rx="6" ry="9" fill="#4ADE80" style="color:#4ADE80"/>
+        <ellipse class="lamp" cx="300" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+        <ellipse class="lamp" cx="420" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+        <ellipse class="lamp" cx="540" cy="22" rx="6" ry="9" fill="#F472B6" style="color:#F472B6"/>
+        <ellipse class="lamp" cx="660" cy="22" rx="6" ry="9" fill="#4ADE80" style="color:#4ADE80"/>
+        <ellipse class="lamp" cx="780" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+        <ellipse class="lamp" cx="900" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+        <ellipse class="lamp" cx="1020" cy="22" rx="6" ry="9" fill="#F472B6" style="color:#F472B6"/>
+        <ellipse class="lamp" cx="1140" cy="22" rx="6" ry="9" fill="#4ADE80" style="color:#4ADE80"/>
+      </g>
+    </svg>
+  </div>
+  <div class="estrelinhas">
+    <i style="top:18%;left:6%">✦</i><i style="top:70%;left:12%;animation-delay:.8s">✦</i>
+    <i style="top:30%;left:48%;animation-delay:1.4s">✦</i><i style="top:82%;left:58%;animation-delay:.4s">✦</i>
+    <i style="top:16%;right:8%;animation-delay:1.1s">✦</i><i style="top:60%;right:4%;animation-delay:1.8s">✦</i>
+  </div>
+  <svg class="sino" style="top:52px;left:3%"><use href="#sino"/></svg>
+  <svg class="sino" style="top:52px;right:3%;animation-delay:.6s"><use href="#sino"/></svg>
+
+  <div class="wrap">
+    <div>
+      <span class="selo">🔔 Edição Especial de Natal</span>
+      <h1><span class="script">Ceia de Natal</span>para impressionar a família</h1>
+      <p class="sub">50 receitas de entradas, pratos principais, acompanhamentos e sobremesas, explicadas passo a passo, para você servir a ceia mais elogiada do ano, sem correria e sem erro.</p>
+      <ul class="chk">
+        <li>50 receitas em 5 capítulos: das entradas às sobremesas</li>
+        <li>3 bônus: mesa posta, kit de cardápio e cronograma da ceia</li>
+        <li>Acesso imediato no celular, no tablet ou para imprimir</li>
+      </ul>
+      <div class="preco-box">
+        <div>
+          <div class="de">De R$ 189,90</div>
+          <div class="por"><small>R$</small>19,90</div>
+          <div class="info">pagamento único · Pix ou cartão</div>
+        </div>
+        <a href="https://pay.cakto.com.br/gaeqqjw_1410664" class="btn">Quero minha ceia</a>
+      </div>
+      <p class="seguro">🔒 Compra 100% segura · ✅ Garantia de 7 dias</p>
+    </div>
+
+    <div class="pilha">
+      <div class="brilho"></div>
+      <svg class="laco"><use href="#laco"/></svg>
+      <div class="livro capa l2"><img src="img/capa02.jpg" alt="Capa: Guia de Mesa Posta"></div>
+      <div class="livro capa l3"><img src="img/capa03.jpg" alt="Capa: Kit de Cardápio"></div>
+      <div class="livro capa l4"><img src="img/capa04.jpg" alt="Capa: Cronograma da Ceia"></div>
+      <div class="livro capa l1"><img src="img/capa01.jpg" alt="Capa: Ceia de Natal para Impressionar a Família"></div>
+    </div>
+  </div>
+  <div class="onda"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 40 Q 150 0 300 35 T 600 35 T 900 35 T 1200 30 V70 H0Z" fill="#FFF8EC"/></svg></div>
+</section>
+
+<!-- ======================= APRESENTAÇÃO ======================= -->
+<section class="apresenta" id="sobre">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="script">Este ano vai ser diferente</span>
+      <h2>A ceia que a sua família vai lembrar</h2>
+      <div class="enfeite">🎄</div>
+    </div>
+    <div class="grid">
+      <div class="texto">
+        <p>Todo ano é a mesma coisa: você quer caprichar, mas chega o dia 24 e bate a dúvida. <strong>O que servir? Quanto comprar? Como deixar tudo pronto na hora certa?</strong></p>
+        <p>O <strong>Ceia de Natal para Impressionar a Família</strong> reúne 50 receitas, das entradas às sobremesas, com ingredientes que você encontra em qualquer mercado e um passo a passo que qualquer pessoa consegue seguir.</p>
+        <p>E não para na comida: você também aprende a montar uma <strong>mesa posta de revista</strong>, recebe um <strong>cardápio pronto para preencher</strong> e um <strong>cronograma</strong> que organiza tudo, dia por dia, até a hora de servir.</p>
+        <p>O resultado? Família reunida, mesa linda e todo mundo pedindo a receita. 🎁</p>
+      </div>
+      <div class="beneficios">
+        <div class="ben"><div class="ic">🍗</div><h3>Pratos que brilham</h3><p>Bacalhau de forno, lombo com maçãs, filé-mignon ao molho de cogumelos e mais.</p></div>
+        <div class="ben"><div class="ic">🍮</div><h3>Sobremesas de dar água na boca</h3><p>Pavê, rabanada, pudim de leite, brigadeirão e torta gelada de limão.</p></div>
+        <div class="ben"><div class="ic">⏰</div><h3>Sem correria</h3><p>Cronograma de trás para frente: à meia-noite, a mesa está posta.</p></div>
+        <div class="ben"><div class="ic">🕯️</div><h3>Mesa de revista</h3><p>Decoração, mesa posta e cardápio para encantar na chegada.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CHEF MARIANA ======================= -->
+<section class="chef" id="chef">
+  <div class="wrap">
+    <div class="titulo" style="margin-bottom:56px">
+      <span class="script">Em parceria com</span>
+      <h2>Chef Mariana</h2>
+      <div class="enfeite">⭐</div>
+    </div>
+    <div class="foto-chef">
+      <svg class="moldura-laco"><use href="#laco"/></svg>
+      <div class="moldura"><img src="img/chef-mariana.jpg" alt="Chef Mariana segurando o e-book Ceia de Natal para Impressionar a Família"></div>
+    </div>
+    <div class="grid">
+      <div>
+        <p>Aos 22 anos, Mariana começou a preparar almoços por encomenda na própria cozinha. Hoje, aos 38, soma <strong>16 anos de cozinha profissional</strong> e mais de <strong>240 receitas próprias</strong>.</p>
+        <p>Os vídeos vieram por insistência da irmã, que morava longe e queria ver de perto o ponto da farofa de banana. Hoje, <strong>68 mil pessoas</strong> acompanham seu Instagram.</p>
+        <p>Nesta parceria especial de Natal, ela se une a nós para levar à sua casa uma ceia com sabor de família, do jeitinho brasileiro.</p>
+        <div class="assinatura">Chef Mariana</div>
+      </div>
+      <div class="credenciais">
+        <div><b>16</b><span>anos de cozinha profissional</span></div>
+        <div><b>240+</b><span>receitas próprias</span></div>
+        <div><b>68 mil</b><span>seguidores no Instagram</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= O QUE VOCÊ RECEBE ======================= -->
+<section class="recebe" id="kit">
+  <div class="luzes">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+      <path d="M0 6 Q 60 34 120 6 T 240 6 T 360 6 T 480 6 T 600 6 T 720 6 T 840 6 T 960 6 T 1080 6 T 1200 6" stroke="#04190e" stroke-width="2.5" fill="none"/>
+      <ellipse class="lamp" cx="60" cy="22" rx="6" ry="9" fill="#F87171" style="color:#F87171"/>
+      <ellipse class="lamp" cx="180" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="300" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+      <ellipse class="lamp" cx="420" cy="22" rx="6" ry="9" fill="#F87171" style="color:#F87171"/>
+      <ellipse class="lamp" cx="540" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="660" cy="22" rx="6" ry="9" fill="#F472B6" style="color:#F472B6"/>
+      <ellipse class="lamp" cx="780" cy="22" rx="6" ry="9" fill="#F87171" style="color:#F87171"/>
+      <ellipse class="lamp" cx="900" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="1020" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+      <ellipse class="lamp" cx="1140" cy="22" rx="6" ry="9" fill="#F87171" style="color:#F87171"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="script">Tudo isso por R$ 19,90</span>
+      <h2>O que você recebe</h2>
+      <p>1 livro principal + 3 bônus exclusivos, entregues na hora no seu e-mail.</p>
+    </div>
+    <div class="kit">
+      <div class="item-kit">
+        <div class="livro capa"><img src="img/capa01.jpg" alt="Capa: Ceia de Natal para Impressionar a Família"></div>
+        <span class="rot principal">Livro principal</span>
+        <h3>Ceia de Natal</h3>
+        <div class="valor"><s>R$ 97,00</s> · <b>incluso</b></div>
+      </div>
+      <div class="item-kit">
+        <div class="livro capa"><img src="img/capa02.jpg" alt="Capa: Guia de Mesa Posta e Decoração"></div>
+        <span class="rot bonus">Bônus 1</span>
+        <h3>Mesa Posta e Decoração</h3>
+        <div class="valor"><s>R$ 37,90</s> · <b>grátis</b></div>
+      </div>
+      <div class="item-kit">
+        <div class="livro capa"><img src="img/capa03.jpg" alt="Capa: Kit de Cardápio para a Mesa"></div>
+        <span class="rot bonus">Bônus 2</span>
+        <h3>Kit de Cardápio</h3>
+        <div class="valor"><s>R$ 27,00</s> · <b>grátis</b></div>
+      </div>
+      <div class="item-kit">
+        <div class="livro capa"><img src="img/capa04.jpg" alt="Capa: Cronograma da Ceia"></div>
+        <span class="rot bonus">Bônus 3</span>
+        <h3>Cronograma da Ceia</h3>
+        <div class="valor"><s>R$ 28,00</s> · <b>grátis</b></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:46px"><a href="https://pay.cakto.com.br/gaeqqjw_1410664" class="btn">Quero o kit completo</a></div>
+  </div>
+  <div class="onda"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 40 Q 150 0 300 35 T 600 35 T 900 35 T 1200 30 V70 H0Z" fill="#FFF8EC"/></svg></div>
+</section>
+
+<!-- ======================= ESPECIFICAÇÃO ======================= -->
+<section class="espec" id="detalhes">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="script">Por dentro de cada livro</span>
+      <h2>Veja tudo o que tem no kit</h2>
+      <div class="enfeite">🔔</div>
+    </div>
+
+    <div class="bloco">
+      <div class="livro capa"><img src="img/capa01.jpg" alt="Capa: Ceia de Natal para Impressionar a Família"></div>
+      <div>
+        <div class="sub">Livro principal · 50 receitas · 5 capítulos</div>
+        <h3>Ceia de Natal para Impressionar a Família</h3>
+        <p style="margin-bottom:16px">Das receitas de despensa às travessas de festa. Cinco capítulos para montar uma ceia com a cara da sua família, com sugestões de cardápio prontas.</p>
+        <ul class="lista">
+          <li>Bacalhau de forno com pimentões</li>
+          <li>Filé-mignon ao molho de cogumelos</li>
+          <li>Lombo com maçãs e mostarda</li>
+          <li>Camarão cremoso no coco</li>
+          <li>Salpicão de frango e maçã</li>
+          <li>Farofa de banana e arroz de festa</li>
+          <li>Rabanada dourada de canela</li>
+          <li>Pavê de chocolate, pudim e brigadeirão</li>
+        </ul>
+        <div class="cap"><span>8 entradas e saladas</span><span>12 pratos principais</span><span>12 acompanhamentos</span><span>6 molhos e complementos</span><span>12 sobremesas</span><span>Cardápios: econômico, vegetariano e especial</span></div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="livro capa"><img src="img/capa02.jpg" alt="Capa: Guia de Mesa Posta e Decoração"></div>
+      <div>
+        <div class="sub">Bônus 1</div>
+        <h3>Guia de Mesa Posta e Decoração</h3>
+        <p style="margin-bottom:16px">Quatro projetos para fazer em casa, com lista de materiais, dobras desenhadas e foto da peça pronta.</p>
+        <ul class="lista">
+          <li>Leque de tecido com fita (5 min por prato)</li>
+          <li>Laço de guardanapo (5 min por convidado)</li>
+          <li>Pinheirinho de papel dobrado</li>
+          <li>Floco de neve de seis pontas para o centro da mesa</li>
+          <li>Como escolher a decoração pelo tipo de mesa</li>
+          <li>Caixa de materiais: o que separar antes de começar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="livro capa"><img src="img/capa03.jpg" alt="Capa: Kit de Cardápio para a Mesa"></div>
+      <div>
+        <div class="sub">Bônus 2 · para imprimir</div>
+        <h3>Kit de Cardápio para a Mesa</h3>
+        <p style="margin-bottom:16px">O detalhe que deixa sua ceia com cara de restaurante.</p>
+        <ul class="lista">
+          <li>Cardápio para escrever à mão</li>
+          <li>Cardápio preenchível: digite, salve e imprima</li>
+          <li>6 marcadores de lugar para personalizar</li>
+          <li>Arte natalina pronta, em folha A4</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="livro capa"><img src="img/capa04.jpg" alt="Capa: Cronograma da Ceia"></div>
+      <div>
+        <div class="sub">Bônus 3</div>
+        <h3>Cronograma da Ceia</h3>
+        <p style="margin-bottom:16px">Escolha os pratos, distribua forno e fogão e conte o tempo de trás para frente. À meia-noite, a mesa está posta.</p>
+        <ul class="lista">
+          <li>O que adiantar 2 a 3 dias antes e na véspera</li>
+          <li>Checklist da manhã e do fim da tarde do dia 24</li>
+          <li>Contagem regressiva da noite, das 20h à meia-noite</li>
+          <li>Como calcular a hora certa de cada prato ir ao forno</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXTRAS (ORDER BUMPS) ======================= -->
+<section class="extras">
+  <div class="wrap">
+    <div class="titulo" style="margin-bottom:30px">
+      <span class="script">Quer deixar ainda mais especial?</span>
+      <h2>Adicione na hora da compra</h2>
+      <p>Dois extras opcionais, por apenas R$ 9,90 cada, disponíveis no checkout.</p>
+    </div>
+    <div class="grid">
+      <div class="extra">
+        <div class="livro capa"><img src="img/capa05.jpg" alt="Capa: Petiscos de Natal"></div>
+        <div>
+          <h3>Petiscos de Natal</h3>
+          <p>15 receitas ilustradas: minicoxinha, pastelzinho, empadinha e outros salgados para servir antes da ceia.</p>
+          <div class="p">+ R$ 9,90</div>
+          <small>adicione com um clique no checkout</small>
+        </div>
+      </div>
+      <div class="extra">
+        <div class="livro capa"><img src="img/capa06.jpg" alt="Capa: Caixinha Surpresa de Natal"></div>
+        <div>
+          <h3>Caixinha Surpresa de Natal</h3>
+          <p>3 moldes A4 ilustrados (sinos, vila de Natal e casa de biscoito) para guardar uma lembrança.</p>
+          <div class="p">+ R$ 9,90</div>
+          <small>adicione com um clique no checkout</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DEPOIMENTOS ======================= -->
+<section class="depo" id="depoimentos">
+  <div class="luzes">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+      <path d="M0 6 Q 60 34 120 6 T 240 6 T 360 6 T 480 6 T 600 6 T 720 6 T 840 6 T 960 6 T 1080 6 T 1200 6" stroke="#3a0408" stroke-width="2.5" fill="none"/>
+      <ellipse class="lamp" cx="60" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="180" cy="22" rx="6" ry="9" fill="#4ADE80" style="color:#4ADE80"/>
+      <ellipse class="lamp" cx="300" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="420" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+      <ellipse class="lamp" cx="540" cy="22" rx="6" ry="9" fill="#4ADE80" style="color:#4ADE80"/>
+      <ellipse class="lamp" cx="660" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="780" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+      <ellipse class="lamp" cx="900" cy="22" rx="6" ry="9" fill="#4ADE80" style="color:#4ADE80"/>
+      <ellipse class="lamp" cx="1020" cy="22" rx="6" ry="9" fill="#FFD54A" style="color:#FFD54A"/>
+      <ellipse class="lamp" cx="1140" cy="22" rx="6" ry="9" fill="#60A5FA" style="color:#60A5FA"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="script">Quem já fez, aprovou</span>
+      <h2>O que estão dizendo</h2>
+      <p>Famílias que já testaram as receitas e os bônus em casa.</p>
+    </div>
+    <div class="cards">
+      <div class="card-d">
+        <div class="estrelas">★★★★★</div>
+        <p>“Mariana, fiz a farofa de banana pra testar no almoço de domingo. Minha mãe já avisou no grupo da família que a farofa do Natal é por minha conta 😂”</p>
+        <div class="autor"><img class="avatar" src="img/dep-anapaula.jpg" alt="Foto de Ana Paula"><div><b>Ana Paula</b><span>Usou: Ceia de Natal</span></div></div>
+      </div>
+      <div class="card-d">
+        <div class="estrelas">★★★★★</div>
+        <p>“Imprimi o cronograma e colei na geladeira. Meu marido olhou e falou ‘então a sobremesa de amanhã é comigo’. Essa folha vai ficar lá até o Ano-Novo kkk”</p>
+        <div class="autor"><img class="avatar" src="img/dep-renata.jpg" alt="Foto de Renata"><div><b>Renata</b><span>Usou: Cronograma da Ceia</span></div></div>
+      </div>
+      <div class="card-d">
+        <div class="estrelas">★★★★★</div>
+        <p>“Aqui em casa eu sempre levava o gelo. Dessa vez me ofereci pra fazer o bacalhau. Testei a receita no sábado, só eu e minha esposa. Agora ela quer saber por que eu passei tanto tempo levando gelo.”</p>
+        <div class="autor"><img class="avatar" src="img/dep-carlos.jpg" alt="Foto de Carlos"><div><b>Carlos</b><span>Usou: Ceia de Natal</span></div></div>
+      </div>
+      <div class="card-d">
+        <div class="estrelas">★★★★★</div>
+        <p>“Usei o guia de mesa posta com os pratos brancos que ganhei no casamento. Minha filha dobrou os guardanapos comigo. Acho que foi a minha parte preferida da tarde ❤️”</p>
+        <div class="autor"><img class="avatar" src="img/dep-luciana.jpg" alt="Foto de Luciana"><div><b>Luciana</b><span>Usou: Guia de Mesa Posta</span></div></div>
+      </div>
+      <div class="card-d">
+        <div class="estrelas">★★★★★</div>
+        <p>“Imprimi o cardápio e escrevi ‘rabanada da vó Cida’ na sobremesa. Minha avó pediu uma cópia pra levar pra casa 🥹”</p>
+        <div class="autor"><img class="avatar" src="img/dep-beatriz.jpg" alt="Foto de Beatriz"><div><b>Beatriz</b><span>Usou: Kit de Cardápio</span></div></div>
+      </div>
+      <div class="card-d">
+        <div class="estrelas">★★★★★</div>
+        <p>“Fiz as caixinhas com meus netos. Uma ficou meio tortinha e meu neto escreveu embaixo ‘essa é da vó’. Já escolhi a minha.”</p>
+        <div class="autor"><img class="avatar" src="img/dep-helena.jpg" alt="Foto de Helena"><div><b>Helena</b><span>Usou: Caixinha Surpresa</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="onda"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 40 Q 150 0 300 35 T 600 35 T 900 35 T 1200 30 V70 H0Z" fill="#FFF8EC"/></svg></div>
+</section>
+
+<!-- ======================= OFERTA FINAL ======================= -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div class="caixa-oferta">
+      <svg class="laco-topo"><use href="#laco"/></svg>
+      <span class="script" style="font-size:38px;color:var(--vermelho)">Seu presente de Natal</span>
+      <h2>Garanta o kit completo hoje</h2>
+      <ul class="resumo">
+        <li><span>📕 Ceia de Natal para Impressionar a Família</span><span>R$ 97,00</span></li>
+        <li><span>🎁 Bônus 1: Guia de Mesa Posta e Decoração</span><span>R$ 37,90</span></li>
+        <li><span>🎁 Bônus 2: Kit de Cardápio para a Mesa</span><span>R$ 27,00</span></li>
+        <li><span>🎁 Bônus 3: Cronograma da Ceia</span><span>R$ 28,00</span></li>
+      </ul>
+      <div class="total">Valor total: <s>R$ 189,90</s></div>
+      <div class="total" style="margin-top:6px">Hoje, por apenas</div>
+      <div class="preco-final"><small>R$</small>19,90</div>
+      <div class="pagto">pagamento único · Pix ou cartão · acesso imediato</div>
+      <a href="https://pay.cakto.com.br/gaeqqjw_1410664" class="btn full">Sim, quero minha ceia de Natal</a>
+      <p style="font-size:14px;color:#6b5a50;margin-top:14px">⏳ O Natal chega em:</p>
+      <div class="contagem" id="contagem">
+        <div><b id="d">00</b><span>dias</span></div>
+        <div><b id="h">00</b><span>horas</span></div>
+        <div><b id="m">00</b><span>min</span></div>
+        <div><b id="s">00</b><span>seg</span></div>
+      </div>
+    </div>
+
+    <div class="garantia">
+      <div class="selo-g"><div><b>7</b>dias de<br>garantia</div></div>
+      <div>
+        <h3>Risco zero para você</h3>
+        <p>Se por qualquer motivo você não gostar do material, é só pedir o reembolso em até 7 dias e devolvemos 100% do valor. Sem perguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="faq">
+  <div class="wrap">
+    <div class="titulo"><span class="script">Ficou alguma dúvida?</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Como vou receber o material?</summary><p>Logo depois da confirmação do pagamento, você recebe no seu e-mail o acesso a todos os arquivos em PDF.</p></details>
+    <details><summary>Consigo ver no celular?</summary><p>Sim! Os arquivos abrem no celular, no tablet e no computador, e também podem ser impressos.</p></details>
+    <details><summary>As receitas são difíceis?</summary><p>Não. Todas têm passo a passo simples e ingredientes fáceis de encontrar no mercado.</p></details>
+    <details><summary>Chega a tempo para o Natal?</summary><p>Sim, o acesso é imediato. Você já pode começar a planejar sua ceia hoje mesmo.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não gostar, devolvemos 100% do seu dinheiro.</p></details>
+  </div>
+</section>
+
+<!-- ======================= RODAPÉ ======================= -->
+<footer>
+  <svg class="ramo esq" viewBox="0 0 260 120"><use href="#ramo"/></svg>
+  <svg class="ramo dir" viewBox="0 0 260 120"><use href="#ramo"/></svg>
+  <div class="wrap">
+    <div class="script">Feliz Natal!</div>
+    <p style="font-size:17px;opacity:1">Que a sua mesa esteja cheia de amor, sabor e família reunida. 🎄</p>
+    <p>© 2026 · Ceia de Natal para Impressionar a Família · Todos os direitos reservados</p>
+  </div>
+</footer>
+
+
+<script>
+  (function(){
+    var alvo = new Date(new Date().getFullYear(), 11, 24, 20, 0, 0);
+    function pad(n){return String(n).padStart(2,'0')}
+    function tick(){
+      var diff = Math.max(0, alvo - new Date());
+      var d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+      document.getElementById('d').textContent = pad(d);
+      document.getElementById('h').textContent = pad(h);
+      document.getElementById('m').textContent = pad(m);
+      document.getElementById('s').textContent = pad(s);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
